@@ -1,0 +1,16 @@
+'''
+Запросить любое число. Заменить каждую цифру этого числа буквой, 
+у которой номер в алфавите равен этой цифре. 
+Алфавит считаем от 0. a-0, b-1, c-3 и т.д.
+Например: 13520 -> bdfca.
+'''
+
+alphabet = 'abcdefghijklmnopqrstuvwxyz'
+
+number = input('Введите число: ')
+result = ''
+for d in number:
+    
+    result +=''.join( alphabet[int(d)])
+
+print(result)
