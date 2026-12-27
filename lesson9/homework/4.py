@@ -10,3 +10,20 @@
 Использовать map и lambda.
 '''
 
+original_list = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+copy1 = original_list.copy()
+copy2 = original_list.copy()
+copy3 = original_list.copy()
+
+# 1) возвести каждый элемент во 2-ю степень
+copy1 = list(map(lambda x: x ** 2, copy1))
+print("1) Квадраты:", copy1)
+
+# 2) прибавить 3 к каждому чётному элементу
+copy2 = list(map(lambda x: x + 3 if x % 2 == 0 else x, copy2))
+print("2) Чётные +3:", copy2)
+
+# 3) чётные * 2, нечётные * 3
+copy3 = list(map(lambda x: x * 2 if x % 2 == 0 else x * 3, copy3))
+print("3) Чётные *2, нечётные *3:", copy3)

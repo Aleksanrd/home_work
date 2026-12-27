@@ -16,3 +16,25 @@
     "kwargs_max_len": 7
 }
 """
+
+
+def dict_from_args(*args, **kwargs) -> dict:
+
+    for arg in args:
+        if not isinstance(arg, int) or isinstance(arg, bool):
+            raise TypeError("Все позиционные аргументы должны быть целыми")
+
+    for value in kwargs.values():
+        if not isinstance(value, str):
+            raise TypeError("Все аргументы - ключевые слова должны быть строками")
+
+    args_sum = sum(args)
+    kwargs_max_len = max((len(v) for v in kwargs.values()), default=0)
+
+    return {
+        "args_sum": args_sum,
+        "kwargs_max_len": kwargs_max_len
+    }
+
+
+print(dict_from_args(1, 2, 3, 7, name="Александр", city="Минск"))
